@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aptitude & Logical Reasoning Quiz Platform - Project Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+    
+    :root {
+      --bg-main: #090d16;
+      --bg-card: rgba(20, 27, 45, 0.65);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent-indigo: #6366f1;
+      --accent-blue: #38bdf8;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-yellow: #f59e0b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #0b0f19;
+      color: var(--text-primary);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* A4 Page Layout Config */
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 18mm;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.05) 0px, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Glassmorphic card styling */
+    .glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    /* Page Titles & Headers */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-card);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ffffff, #9ca3af);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-number {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    /* Browser Mockup Framework */
+    .browser-frame {
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.4);
+      margin-top: 10px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .browser-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px 12px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .dot.red { background: var(--accent-red); }
+    .dot.yellow { background: var(--accent-yellow); }
+    .dot.green { background: var(--accent-green); }
+    
+    .browser-content {
+      overflow: hidden;
+    }
+    
+    .browser-content img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    /* Cover Page Specific Styles */
+    .cover-main {
+      margin: auto 0;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      max-width: 480px;
+      margin: 0 auto 40px;
+    }
+
+    .meta-item {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .meta-lbl {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .tech-badge {
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Links Box */
+    .links-box {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .link-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-card);
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Feature description block */
+    .feature-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-indigo);
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .feature-card ul {
+      margin-left: 16px;
+      margin-top: 6px;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+
+    .feature-card li {
+      margin-bottom: 3px;
+    }
+
+    /* Technical details */
+    .tech-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .tech-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .challenge-box {
+      border-left: 3px solid var(--accent-blue);
+      padding-left: 12px;
+      margin-bottom: 14px;
+    }
+
+    .challenge-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 3px;
+    }
+
+    .challenge-solution {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Footer Config */
+    .footer {
+      border-top: 1px solid var(--border-card);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PAGE 1: COVER & INTRODUCTION ==================== -->
+  <div class="page">
+    <div class="header-row">
+      <span class="page-title">Project Portfolio</span>
+      <span class="page-number">Page 1 of 4</span>
+    </div>
+
+    <div class="cover-main">
+      <h1 class="cover-title">Aptitude & Logical Reasoning<br>Quiz Platform</h1>
+      <p class="cover-subtitle">A High-Fidelity MERN Stack Assessment Simulator</p>
+
+      <div class="meta-grid">
+        <div class="glass meta-item">
+          <div class="meta-lbl">Developer</div>
+          <div class="meta-val">Ramoji Sanjana</div>
+        </div>
+        <div class="glass meta-item">
+          <div class="meta-lbl">Role</div>
+          <div class="meta-val">Full Stack Developer</div>
+        </div>
+      </div>
+
+      <div class="badge-container">
+        <span class="tech-badge">React.js (Vite)</span>
+        <span class="tech-badge">Node.js</span>
+        <span class="tech-badge">Express.js</span>
+        <span class="tech-badge">MongoDB</span>
+        <span class="tech-badge">Mongoose</span>
+        <span class="tech-badge">Vanilla CSS</span>
+        <span class="tech-badge">Playwright</span>
+        <span class="tech-badge">Cheerio</span>
+        <span class="tech-badge">Lucide Icons</span>
+      </div>
+
+      <div class="glass" style={{ maxWidth: "680px", margin: "0 auto 30px", padding: "20px 30px", textAlign: "left" }}>
+        <h3 style={{ fontSize: "1.1rem", fontWeight: "700", marginBottom: "8px", color: "var(--accent-blue)" }}>Project Introduction</h3>
+        <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: "1.55" }}>
+          The Aptitude & Logical Reasoning Quiz Platform is a professional full-stack training engine built to empower students and job seekers preparing for placements and competitive examinations. By combining simulated examination conditions (dynamic timers, multiple topic selections) with granular speed analytics and bookmarks revision, the application fills the gap between raw mock practice and structural cognitive assessment.
+        </p>
+      </div>
+
+      <div class="links-box">
+        <a href="[PASTE GITHUB LINK]" class="link-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub Repository
+        </a>
+        <a href="[PASTE LIVE DEMO LINK]" class="link-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"></path></svg>
+          Live Demo Link
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Ramoji Sanjana • Portfolio 2026</span>
+      <span>MERN Stack Project Portfolio</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: KEY FEATURES ==================== -->
+  <div class="page">
+    <div class="header-row">
+      <span class="page-title">Key Features & UX Architecture</span>
+      <span class="page-number">Page 2 of 4</span>
+    </div>
+
+    <div style={{ display: "flex", flexDirection: "column", gap: "15px", flexGrow: 1 }}>
+      
+      <div class="grid-2">
+        <div class="glass feature-card">
+          <h3>⏱️ Mock Exam Simulator</h3>
+          <p>Recreates corporate test conditions using a split control interface:</p>
+          <ul>
+            <li>Real-time countdown timer that triggers auto-submission upon expiration.</li>
+            <li>Interactive question palette showing active, answered, and skipped items.</li>
+            <li>Checkbox selectors for compiling multi-topic exams on the fly.</li>
+          </ul>
+        </div>
+
+        <div class="glass feature-card">
+          <h3>📊 Speed & Performance Analytics</h3>
+          <p>Visual reports showing user readiness statistics on completion:</p>
+          <ul>
+            <li>SVG linear gradient accuracy loaders calculating correctness percentages.</li>
+            <li>Granular time logging mapping overall duration into average seconds per question.</li>
+            <li>Speed feedback categorizations (Lightning Fast, Optimal, Leisurely).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="glass feature-card" style={{ padding: "15px" }}>
+          <h3>⭐ Bookmark Revision</h3>
+          <p>Allows saving complex questions into a review bank during live exams, rendering expandable concept explanations.</p>
+        </div>
+        <div class="glass feature-card" style={{ padding: "15px" }}>
+          <h3>⚡ Difficulty Filtering</h3>
+          <p>Filters question pools dynamically (Easy, Medium, Hard, All) during training setup to optimize study paths.</p>
+        </div>
+        <div class="glass feature-card" style={{ padding: "15px" }}>
+          <h3>🏆 Global Leaderboard</h3>
+          <p>Cumulative user statistics ranked by accuracy utilizing MongoDB lookup and aggregation pipelines.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style={{ marginTop: "5px" }}>
+        <div>
+          <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase" }}>Home Dashboard View</span>
+          <div class="browser-frame">
+            <div class="browser-header">
+              <div class="dot red"></div>
+              <div class="dot yellow"></div>
+              <div class="dot green"></div>
+            </div>
+            <div class="browser-content">
+              <img src="screenshots/home.png" alt="Home Page Dashboard">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase" }}>Mock Exam Engine</span>
+          <div class="browser-frame">
+            <div class="browser-header">
+              <div class="dot red"></div>
+              <div class="dot yellow"></div>
+              <div class="dot green"></div>
+            </div>
+            <div class="browser-content">
+              <img src="screenshots/mock_session.png" alt="Mock Test Interface">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <span>Ramoji Sanjana • Portfolio 2026</span>
+      <span>MERN Stack Project Portfolio</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: TECHNICAL IMPLEMENTATION ==================== -->
+  <div class="page">
+    <div class="header-row">
+      <span class="page-title">Technical Implementation & Challenges</span>
+      <span class="page-number">Page 3 of 4</span>
+    </div>
+
+    <div style={{ display: "flex", flexDirection: "column", gap: "15px", flexGrow: 1 }}>
+      
+      <div class="grid-2">
+        <div class="glass" style={{ padding: "18px" }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--accent-blue)", marginBottom: "12px" }}>System Architecture</h3>
+          
+          <div class="tech-title">💻 React Frontend (Vite)</div>
+          <p class="tech-desc">Constructed around a reactive authentication provider wrapper. Employs modular hooks, dynamic page palettes, and custom styled glassmorphism modules.</p>
+          
+          <div class="tech-title">⚙️ Express REST APIs</div>
+          <p class="tech-desc">Decoupled routing architecture separating authentication, result logs, user statistics, bookmarks, and mock test pool generators.</p>
+          
+          <div class="tech-title">🗄️ MongoDB & Mongoose Schema</div>
+          <p class="tech-desc">Maintains relational lookup models between Users, seeded Questions, and logged TestResults with active timeTaken fields.</p>
+
+          <div class="tech-title">🕸️ Automated Scraping Pipeline</div>
+          <p class="tech-desc">Utilizes Cheerio parsing and Playwright crawler logic to capture questions and explanation metadata from corporate assessment databases.</p>
+        </div>
+
+        <div class="glass" style={{ padding: "18px" }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--accent-indigo)", marginBottom: "12px" }}>Engineering Challenges Solved</h3>
+
+          <div class="challenge-box">
+            <div class="challenge-title">1. DB Seeding Correctness & Sanitizer</div>
+            <div class="challenge-solution">
+              Initially, seeded question files stored detailed explanation blocks directly in the correctAnswer key instead of the option string, skewing result scoring to 0%. I built a Mongoose validator inside the auto-seeding routine that parses explanations via regex arrays to identify correctness choices and programmatically maps clean index keys back to correct options.
+            </div>
+          </div>
+
+          <div class="challenge-box">
+            <div class="challenge-title">2. Timer State Closures in setInterval</div>
+            <div class="challenge-solution">
+              Inside mock exam timer closures, triggers reading answers referenced initial stale states of answers, submitting empty values upon time-outs. Resolved this by routing operations through reference structures using useRef, binding values to finishTestRef handlers.
+            </div>
+          </div>
+
+          <div class="challenge-box" style={{ marginBottom: "0" }}>
+            <div class="challenge-title">3. Eliminating Tailwind Dependency</div>
+            <div class="challenge-solution">
+              Eliminated unlinked Tailwind frameworks from code. Created a comprehensive, modular custom template structure in index.css utilizing CSS variables to scale styling.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginTop: "5px" }}>
+        <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase" }}>Detailed Analytics Dashboard (Speed & Accuracy Report)</span>
+        <div class="browser-frame" style={{ maxWidth: "600px", margin: "10px auto 0" }}>
+          <div class="browser-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+          </div>
+          <div class="browser-content">
+            <img src="screenshots/result.png" alt="Analytics Dashboard View">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <span>Ramoji Sanjana • Portfolio 2026</span>
+      <span>MERN Stack Project Portfolio</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: RESULTS & OUTCOMES ==================== -->
+  <div class="page">
+    <div class="header-row">
+      <span class="page-title">Results, Enhancements & Outcomes</span>
+      <span class="page-number">Page 4 of 4</span>
+    </div>
+
+    <div style={{ display: "flex", flexDirection: "column", gap: "15px", flexGrow: 1 }}>
+      
+      <div class="grid-2">
+        <div class="glass" style={{ padding: "18px" }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--accent-green)", marginBottom: "10px" }}>Project Outcomes</h3>
+          <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", lineHeight: "1.5", marginBottom: "12px" }}>
+            The platform successfully provides a premium exam preparation space. Key results include:
+          </p>
+          <ul style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginLeft: "16px", marginBottom: "15px" }}>
+            <li style={{ marginBottom: "5px" }}><strong>Automated Data Seeding:</strong> Database currently features 222+ parsed, cleaned, and categorized aptitude questions.</li>
+            <li style={{ marginBottom: "5px" }}><strong>Responsive Design Integration:</strong> Achieved fluid visual layout scaling from desktop viewports down to small mobile screens.</li>
+            <li style={{ marginBottom: "5px" }}><strong>Real-time Analytics:</strong> Supports accurate exam performance scoring and speed logs.</li>
+            <li style={{ marginBottom: "5px" }}><strong>Bookmarks & Ranks:</strong> Dynamic user bookmarks and global accuracy standings.</li>
+          </ul>
+
+          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--accent-yellow)", marginBottom: "10px" }}>Future Enhancements</h3>
+          <ul style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginLeft: "16px" }}>
+            <li style={{ marginBottom: "5px" }}><strong>2000+ Question Scale:</strong> Currently working on expanding the automated crawling scraper pipeline to scale database seed records.</li>
+            <li style={{ marginBottom: "5px" }}><strong>Historical Progression Charts:</strong> Implementing Chart.js vectors to map accuracy progress visually.</li>
+            <li style={{ marginBottom: "5px" }}><strong>AI Adaptive Learning Pathing:</strong> Algorithmic difficulty configuration scaling dynamically in relation to user accuracy records.</li>
+          </ul>
+        </div>
+
+        <div class="glass" style={{ padding: "18px" }}>
+          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", color: "var(--accent-blue)", marginBottom: "10px" }}>Conclusion</h3>
+          <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", lineHeight: "1.55", marginBottom: "15px" }}>
+            This quiz and simulator application demonstrates capabilities in full-stack architecture, clean database normalization, secure API engineering, and modern visual interface styling. By creating automated verification and problem-solving systems (such as seeder parsers and state closure references), the codebase represents a production-ready template that adheres to best engineering principles.
+          </p>
+
+          <div style={{ borderTop: "1px solid var(--border-card)", paddingTop: "15px", marginTop: "10px" }}>
+            <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginBottom: "4px" }}>DEVELOPER DETAILS</div>
+            <div style={{ fontSize: "0.95rem", fontWeight: "700", color: "var(--text-primary)" }}>Ramoji Sanjana</div>
+            <div style={{ fontSize: "0.8rem", color: "var(--accent-indigo)", fontWeight: "600", marginBottom: "12px" }}>Full Stack Developer</div>
+            
+            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
+                <strong>GitHub:</strong> <span style={{ fontFamily: "monospace", color: "var(--accent-blue)" }}>[PASTE GITHUB LINK]</span>
+              </div>
+              <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>
+                <strong>Demo:</strong> <span style={{ fontFamily: "monospace", color: "var(--accent-blue)" }}>[PASTE LIVE DEMO LINK]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ marginTop: "5px" }}>
+        <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: "600", textTransform: "uppercase" }}>Global Leaderboard & Accuracy Rankings View</span>
+        <div class="browser-frame" style={{ maxWidth: "600px", margin: "10px auto 0" }}>
+          <div class="browser-header">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+          </div>
+          <div class="browser-content">
+            <img src="screenshots/leaderboard.png" alt="Leaderboard Rankings View">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <span>Ramoji Sanjana • Portfolio 2026</span>
+      <span>MERN Stack Project Portfolio</span>
+    </div>
+  </div>
+
+</body>
+</html>
